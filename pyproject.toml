@@ -1,0 +1,45 @@
+[build-system]
+requires = ["uv_build>=0.8.22,<0.9.0"]
+build-backend = "uv_build"
+
+[project]
+name = "twilio-mcp"
+version = "0.0.1"
+description = "Dedalus MCP server for Twilio SMS, voice calls, messages, numbers, and lookup."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Dedalus Labs", email = "oss@dedaluslabs.ai" }]
+keywords = ["ai", "mcp", "dedalus", "twilio", "sms", "voice", "communications"]
+dependencies = [
+    "dedalus-mcp>=0.7.0",
+    "dedalus-labs>=0.1.0",
+    "mcp>=1.0.0",
+    "python-dotenv>=1.2.1",
+    "uvloop>=0.22.1; platform_system != 'Windows'",
+]
+
+[project.urls]
+Homepage = "https://github.com/dedalus-labs/twilio-mcp"
+Repository = "https://github.com/dedalus-labs/twilio-mcp"
+
+[dependency-groups]
+dev = ["ruff>=0.13.3"]
+
+[tool.uv]
+preview = true
+package = false
+default-groups = ["dev"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+fix = true
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "N"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/main.py" = ["E402"]
+"src/_client.py" = ["E402"]
